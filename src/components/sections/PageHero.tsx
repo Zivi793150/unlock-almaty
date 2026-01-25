@@ -22,9 +22,15 @@ export function PageHero({
   actions,
 }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="group relative isolate overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <Image src={imageSrc} alt={imageAlt} fill priority className="object-cover" />
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          priority
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/55 via-zinc-950/35 to-zinc-950/15 dark:from-zinc-950/86 dark:via-zinc-950/76 dark:to-zinc-950" />
       </div>
 

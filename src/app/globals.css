@@ -36,6 +36,180 @@ html {
   }
 }
 
+@keyframes stepper-move-x {
+  0% {
+    transform: translate3d(0, -50%, 0);
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(100% - 10px), -50%, 0);
+    opacity: 0.55;
+  }
+}
+
+@keyframes stepper-move-y {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-50%, calc(100% - 10px), 0);
+    opacity: 0.55;
+  }
+}
+
+@keyframes stepper-card-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+  28% {
+    transform: translate3d(0, -6px, 0);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+  }
+  58% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+.stepper-progress-x {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: 1.75rem;
+  height: 6px;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0) 0%,
+    rgba(245, 158, 11, 0.18) 16%,
+    rgba(245, 158, 11, 0.34) 34%,
+    rgba(249, 115, 22, 0.34) 66%,
+    rgba(249, 115, 22, 0.18) 84%,
+    rgba(249, 115, 22, 0) 100%
+  );
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.12);
+}
+
+.stepper-progress-x__beam {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 14px;
+  width: 140px;
+  transform: translate3d(0, -50%, 0);
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0) 0%,
+    rgba(245, 158, 11, 0.65) 20%,
+    rgba(249, 115, 22, 0.55) 50%,
+    rgba(249, 115, 22, 0) 100%
+  );
+  opacity: 0.55;
+  filter: blur(10px);
+  animation: stepper-move-x 7.5s ease-in-out infinite;
+}
+
+.stepper-progress-x__dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 1), rgba(249, 115, 22, 1));
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.18),
+    0 0 36px rgba(245, 158, 11, 0.45);
+  animation: stepper-move-x 7.5s ease-in-out infinite;
+}
+
+.stepper-progress-y {
+  position: absolute;
+  left: 50%;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 6px;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(245, 158, 11, 0) 0%,
+    rgba(245, 158, 11, 0.16) 16%,
+    rgba(245, 158, 11, 0.3) 34%,
+    rgba(249, 115, 22, 0.3) 66%,
+    rgba(249, 115, 22, 0.16) 84%,
+    rgba(249, 115, 22, 0) 100%
+  );
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.12);
+}
+
+.stepper-progress-y__beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 14px;
+  height: 120px;
+  transform: translate3d(-50%, 0, 0);
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 158, 11, 0) 0%,
+    rgba(245, 158, 11, 0.65) 20%,
+    rgba(249, 115, 22, 0.55) 50%,
+    rgba(249, 115, 22, 0) 100%
+  );
+  opacity: 0.55;
+  filter: blur(10px);
+  animation: stepper-move-y 7.5s ease-in-out infinite;
+}
+
+.stepper-progress-y__dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 1), rgba(249, 115, 22, 1));
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.18),
+    0 0 36px rgba(245, 158, 11, 0.45);
+  animation: stepper-move-y 7.5s ease-in-out infinite;
+}
+
+.stepper-card-animate {
+  animation: stepper-card-float 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .stepper-card-animate {
+    animation: none !important;
+  }
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+}
+
 .marquee {
   position: relative;
   overflow: hidden;
@@ -69,6 +243,14 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
+    animation: none;
+  }
+
+  .stepper-progress-x__dot,
+  .stepper-progress-y__dot,
+  .stepper-progress-x__beam,
+  .stepper-progress-y__beam,
+  .stepper-card-animate {
     animation: none;
   }
 }

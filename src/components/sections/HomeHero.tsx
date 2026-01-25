@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 type HomeHeroProps = {
   city: string;
@@ -13,13 +16,107 @@ export function HomeHero({
   phoneDisplay,
   whatsappUrl,
 }: HomeHeroProps) {
-  return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-amber-50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-950" />
-      <div className="absolute -top-24 right-[-10%] -z-10 h-72 w-72 rounded-full bg-amber-300/40 blur-3xl dark:bg-amber-500/10" />
-      <div className="absolute -bottom-24 left-[-10%] -z-10 h-72 w-72 rounded-full bg-orange-300/40 blur-3xl dark:bg-orange-500/10" />
+  const [useReverse, setUseReverse] = useState(false);
+  const videoARef = useRef<HTMLVideoElement | null>(null);
+  const videoBRef = useRef<HTMLVideoElement | null>(null);
 
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-18 lg:grid-cols-2">
+  useEffect(() => {
+    const a = videoARef.current;
+    const b = videoBRef.current;
+    if (!a || !b) return;
+
+    let mounted = true;
+
+    const safePlay = async (v: HTMLVideoElement) => {
+      try {
+        await v.play();
+      } catch {
+        return;
+      }
+    };
+
+    const start = async () => {
+      a.preload = "auto";
+      b.preload = "auto";
+      a.currentTime = 0;
+      b.currentTime = 0;
+      await safePlay(a);
+      b.pause();
+    };
+
+    void start();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const a = videoARef.current;
+    const b = videoBRef.current;
+    if (!a || !b) return;
+
+    const safePlay = async (v: HTMLVideoElement) => {
+      try {
+        await v.play();
+      } catch {
+        return;
+      }
+    };
+
+    const syncActive = async () => {
+      if (useReverse) {
+        a.pause();
+        b.currentTime = 0;
+        await safePlay(b);
+      } else {
+        b.pause();
+        a.currentTime = 0;
+        await safePlay(a);
+      }
+    };
+
+    void syncActive();
+  }, [useReverse]);
+
+  return (
+    <section className="relative isolate overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <video
+          ref={videoARef}
+          className="hero-bg-video h-full w-full object-cover opacity-95 blur-[0.25px]"
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          poster="/hero.png"
+          style={{ opacity: useReverse ? 0 : 1 }}
+          onEnded={() => setUseReverse(true)}
+        >
+          <source src="/grok-video.mp4" type="video/mp4" />
+        </video>
+        <video
+          ref={videoBRef}
+          className="hero-bg-video h-full w-full object-cover opacity-95 blur-[0.25px]"
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          poster="/hero.png"
+          style={{ opacity: useReverse ? 1 : 0 }}
+          onEnded={() => setUseReverse(false)}
+        >
+          <source src="/reverse.mp4" type="video/mp4" />
+        </video>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(245,158,11,0.20),transparent_58%),radial-gradient(circle_at_75%_70%,rgba(249,115,22,0.16),transparent_58%)]" />
+        <div className="pointer-events-none absolute inset-0 backdrop-blur-[2px] bg-white/10 dark:bg-zinc-950/35" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-white/20 dark:via-zinc-950/15 dark:to-zinc-950/35" />
+      </div>
+
+      <div className="pointer-events-none absolute -top-24 right-[-10%] z-0 h-72 w-72 rounded-full bg-amber-300/25 blur-3xl dark:bg-amber-500/10" />
+      <div className="pointer-events-none absolute -bottom-24 left-[-10%] z-0 h-72 w-72 rounded-full bg-orange-300/25 blur-3xl dark:bg-orange-500/10" />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-18 lg:grid-cols-2">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
             <span>{city}</span>
@@ -35,7 +132,7 @@ export function HomeHero({
               автоэлектрика, вскрытие, ключи, эвакуатор
             </span>
           </h1>
-          <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 text-base leading-7 text-white/90">
             Приезжаем, быстро оцениваем ситуацию и предлагаем понятное решение. Без лишних
             обещаний: сначала уточняем детали — потом выезд.
           </p>
@@ -57,20 +154,20 @@ export function HomeHero({
             </a>
           </div>
 
-          <div className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+          <div className="mt-6 text-sm text-white/80">
             Экстренные случаи решаем максимально быстро — главное, чтобы ты сразу дал локацию и
             коротко описал проблему.
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="group relative overflow-hidden rounded-3xl border border-amber-200/60 bg-white shadow-[0_0_0_1px_rgba(245,158,11,0.25),0_20px_60px_rgba(245,158,11,0.18)] dark:border-amber-500/20 dark:bg-zinc-950">
           <div className="absolute inset-0">
             <Image
               src="/hero.png"
               alt="Мастер помогает на месте"
               fill
               priority
-              className="object-cover opacity-90"
+              className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-zinc-950/70 via-zinc-950/35 to-transparent" />
           </div>

@@ -87,13 +87,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-950 p-6 text-white dark:border-zinc-800">
+          <div className="group relative overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-950 p-6 text-white dark:border-zinc-800">
             <div className="absolute inset-0">
               <Image
                 src="/services.jpg"
                 alt="Сервис и инструменты"
                 fill
-                className="object-cover opacity-70"
+                className="object-cover opacity-70 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(245,158,11,0.35),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(249,115,22,0.25),transparent_40%)]" />
               <div className="absolute inset-0 bg-gradient-to-tr from-zinc-950/70 via-zinc-950/35 to-transparent" />
@@ -118,14 +118,14 @@ export default function Home() {
         title="Сервис, который снижает стресс"
         description="Клиенту важно: скорость, аккуратность и прозрачность."
       >
-        <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-gradient-to-br from-zinc-950 to-zinc-900 text-white shadow-sm dark:border-zinc-800">
+        <div className="group overflow-hidden rounded-3xl border border-zinc-200 bg-gradient-to-br from-zinc-950 to-zinc-900 text-white shadow-sm dark:border-zinc-800">
           <div className="grid lg:grid-cols-5">
-            <div className="relative min-h-[260px] lg:col-span-2 lg:min-h-[460px]">
+            <div className="relative overflow-hidden min-h-[260px] lg:col-span-2 lg:min-h-[460px]">
               <Image
                 src="/trust.jpg"
                 alt="Доверие и аккуратная работа"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-zinc-950/80 via-zinc-950/35 to-transparent" />
             </div>
@@ -198,9 +198,15 @@ export default function Home() {
         title="Как это работает"
         description="Простой сценарий: связь → выезд → решение."
       >
-        <ol className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="pointer-events-none absolute left-6 right-6 top-7 hidden h-px bg-gradient-to-r from-transparent via-amber-300/70 to-transparent lg:block dark:via-amber-500/40" />
-          <div className="pointer-events-none absolute bottom-6 left-4 top-6 w-px bg-gradient-to-b from-transparent via-amber-300/40 to-transparent lg:hidden dark:via-amber-500/30" />
+        <ol className="relative isolate grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="stepper-progress-x z-0 hidden lg:block !left-12 !right-12 !top-16">
+            <div className="stepper-progress-x__beam" />
+            <div className="stepper-progress-x__dot" />
+          </div>
+          <div className="stepper-progress-y z-0 lg:hidden">
+            <div className="stepper-progress-y__beam" />
+            <div className="stepper-progress-y__dot" />
+          </div>
 
           {[
             {
@@ -297,13 +303,12 @@ export default function Home() {
                 </svg>
               ),
             },
-          ].map((s) => (
+          ].map((s, idx) => (
             <li
               key={s.n}
-              className="group relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
+              className="group relative z-10 overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950 stepper-card-animate"
+              style={{ animationDelay: `${idx * 1.4}s` }}
             >
-              <div className="pointer-events-none absolute left-4 top-7 h-3 w-3 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 lg:hidden" />
-
               <div className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(245,158,11,0.18),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(249,115,22,0.14),transparent_40%)]" />
               </div>
@@ -329,11 +334,6 @@ export default function Home() {
                 <div className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                   {s.d}
                 </div>
-
-                <div className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-300">
-                  <span className="inline-flex h-2 w-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500" />
-                  Следующий шаг — без лишних ожиданий
-                </div>
               </div>
             </li>
           ))}
@@ -346,26 +346,6 @@ export default function Home() {
         phoneE164={siteConfig.phoneE164}
         whatsappUrl={siteConfig.whatsappUrl}
       />
-
-      <Section eyebrow="Навигация" title="Быстрые ссылки">
-        <div className="flex flex-wrap gap-2">
-          {[
-            { href: "/autoelektrika", label: "Автоэлектрика" },
-            { href: "/unlock-keys", label: "Вскрытие и ключи" },
-            { href: "/evakuator", label: "Эвакуатор" },
-            { href: "/articles", label: "Статьи" },
-            { href: "/shop", label: "Магазин" },
-          ].map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="inline-flex h-10 items-center justify-center rounded-full border border-zinc-200 bg-white px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </div>
-      </Section>
     </main>
   );
 }

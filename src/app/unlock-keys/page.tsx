@@ -45,27 +45,297 @@ export default function UnlockKeysPage() {
       />
 
       <Section
+        eyebrow="Ситуации"
+        title="Частые случаи — и что делаем"
+        description="Выбери похожую ситуацию — сориентируем по решению и времени."
+      >
+        <div className="grid gap-6 lg:grid-cols-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-3">
+            {[
+              {
+                t: "Закрылась дверь",
+                d: "Оценим замок и откроем аккуратно без лишнего риска.",
+                m: "квартира/офис",
+              },
+              {
+                t: "Ключи в машине",
+                d: "Откроем авто безопасным способом — без " +
+                  "повреждений по возможности.",
+                m: "часто",
+              },
+              {
+                t: "Потеряли ключи",
+                d: "Подскажем по документам и предложим вариант восстановления.",
+                m: "без паники",
+              },
+              {
+                t: "Сломался ключ/личинка",
+                d: "Достанем обломок, заменим личинку/замок при необходимости.",
+                m: "по ситуации",
+              },
+            ].map((x) => (
+              <div
+                key={x.t}
+                className="group rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 shadow-sm">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                      <path
+                        d="M12 3v6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M7 9h10v12H7V9Z"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-200">
+                    {x.m}
+                  </div>
+                </div>
+                <div className="mt-4 text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                  {x.t}
+                </div>
+                <div className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                  {x.d}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 lg:col-span-2">
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-100/70 via-white/0 to-orange-100/60 dark:from-amber-500/10 dark:via-white/0 dark:to-orange-500/10" />
+            <div className="relative">
+              <div className="text-xs font-semibold uppercase tracking-widest text-zinc-600 dark:text-zinc-300">
+                Быстрый запрос
+              </div>
+              <div className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                Напишите «что закрыто» + локацию
+              </div>
+              <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                В ответ скажем варианты и ориентир по стоимости до выезда.
+              </div>
+              <div className="mt-6 grid gap-3">
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center justify-center rounded-xl bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                >
+                  Написать в WhatsApp
+                </a>
+                <a
+                  href={`tel:${siteConfig.phoneE164}`}
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-zinc-200 bg-white/60 px-5 text-sm font-semibold text-zinc-950 backdrop-blur transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-50 dark:hover:bg-zinc-900"
+                >
+                  Позвонить
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section
         eyebrow="Основное"
         title="Что можем сделать"
-        description="Соберём конкретный список под бизнес — пока основные направления."
+        description="Самые частые ситуации — решаем аккуратно и без лишнего стресса."
       >
         <div className="grid gap-6 lg:grid-cols-5">
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-2">
             {[
-              "Вскрытие авто / дома / офиса",
-              "Вскрытие замков без повреждений",
-              "Восстановление ключей",
-              "Изготовление дубликатов",
-              "Замена/ремонт личинки",
-              "Помощь при утере ключей",
-            ].map((t) => (
+              {
+                t: "Аварийное вскрытие двери",
+                d: "Квартира/офис — подбираем метод под замок и ситуацию.",
+                m: "аккуратно",
+                i: (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                    <path
+                      d="M8 11V8a4 4 0 0 1 8 0v3"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M7 11h10v9H7v-9Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ),
+              },
+              {
+                t: "Вскрытие авто",
+                d: "Если ключи внутри/утеряны — поможем открыть без лишнего риска.",
+                m: "частый кейс",
+                i: (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                    <path
+                      d="M7 6h10l2 4v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V10l2-4Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M9 14h6"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                ),
+              },
+              {
+                t: "Восстановление ключей",
+                d: "Оценим вариант по замку/модели и предложим решение.",
+                m: "по ситуации",
+                i: (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                    <path
+                      d="M7 14a4 4 0 1 1 4-4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M11 10h10v4h-3v2h-2v-2h-2v2h-2v-6Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ),
+              },
+              {
+                t: "Дубликаты ключей",
+                d: "Сделаем дубликат и проверим работу, чтобы не подвёл.",
+                m: "надёжно",
+                i: (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                    <path
+                      d="M7 14a4 4 0 1 1 4-4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M11 10h8v4h-4v2"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ),
+              },
+              {
+                t: "Замена/ремонт личинки",
+                d: "Если замок изношен — подскажем замену и сделаем аккуратно.",
+                m: "под ключ",
+                i: (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                    <path
+                      d="M12 3v6"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M7 9h10v12H7V9Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M10 14h4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                ),
+              },
+              {
+                t: "Помощь при утере ключей",
+                d: "Подскажем, какие документы нужны, и решим задачу.",
+                m: "без паники",
+                i: (
+                  <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                    <path
+                      d="M12 2v2"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M12 7v5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M12 16h.01"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                ),
+              },
+            ].map((x) => (
               <div
-                key={t}
-                className="rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                key={x.t}
+                className="group rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
               >
-                {t}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 shadow-sm">
+                    {x.i}
+                  </div>
+                  <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-200">
+                    {x.m}
+                  </div>
+                </div>
+                <div className="mt-4 text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                  {x.t}
+                </div>
+                <div className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                  {x.d}
+                </div>
               </div>
             ))}
+
+            <div className="sm:col-span-2 rounded-3xl border border-amber-200 bg-amber-50/60 p-6 text-sm leading-6 text-zinc-800 shadow-sm dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-zinc-200">
+              <div className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
+                Как правильно называют мастеров и что такое «медвежатник»
+              </div>
+              <div className="mt-2">
+                Мы вынесли это в статью, чтобы на странице было только главное.
+              </div>
+              <div className="mt-4">
+                <a
+                  href="https://dzen.ru/a/ZjUjSHGX_QV6juoV?sid=2811169321099841"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center justify-center rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                >
+                  Открыть статью
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950 lg:col-span-2">
@@ -94,32 +364,285 @@ export default function UnlockKeysPage() {
       </Section>
 
       <Section
+        eyebrow="Документы"
+        title="Что нужно, чтобы вскрыли замок или восстановили ключи"
+        description="Это нужно для безопасности: мастер должен убедиться, что доступ открывают владельцу."
+      >
+        <div className="grid gap-6 lg:grid-cols-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-3">
+            {[
+              {
+                t: "Квартира/офис",
+                items: ["Удостоверение личности", "Документ о собственности"],
+                m: "безопасность",
+              },
+              {
+                t: "Автомобиль",
+                items: ["Удостоверение личности", "Техпаспорт"],
+                m: "важно",
+              },
+            ].map((b) => (
+              <div
+                key={b.t}
+                className="group rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 shadow-sm">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                      <path
+                        d="M7 7h10M7 11h6M7 15h8"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
+                  <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-200">
+                    {b.m}
+                  </div>
+                </div>
+                <div className="mt-4 text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                  {b.t}
+                </div>
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                  {b.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-6 text-sm leading-6 text-zinc-800 shadow-sm dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-zinc-200">
+              <div className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
+                Если внутри человек
+              </div>
+              <div className="mt-2">
+                Если внутри пожилой человек или человек с ограниченными возможностями — сначала вызови
+                полицию и попроси соседей быть свидетелями.
+              </div>
+            </div>
+          </div>
+
+          <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 lg:col-span-2">
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-100/70 via-white/0 to-orange-100/60 dark:from-amber-500/10 dark:via-white/0 dark:to-orange-500/10" />
+            <div className="relative">
+              <div className="text-xs font-semibold uppercase tracking-widest text-zinc-600 dark:text-zinc-300">
+                Коротко
+              </div>
+              <div className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                Мы спросим про документы — это нормально
+              </div>
+              <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                Это защита клиента и мастера. Если документов нет под рукой — напиши, подскажем вариант.
+              </div>
+              <div className="mt-6 grid gap-3">
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center justify-center rounded-xl bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                >
+                  Написать в WhatsApp
+                </a>
+              </div>
+              <div className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
+                {siteConfig.city}. Работаем {siteConfig.hours}.
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Цена"
+        title="Сколько стоит"
+        description="Стоимость зависит от замка/марки авто/года выпуска и сложности работ."
+      >
+        <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            Обычно цену можно назвать после пары уточняющих вопросов: что за замок, какая ситуация,
+            где ты находишься. По Алматы ориентиры бывают разные — примерно
+            <span className="font-semibold text-zinc-950 dark:text-zinc-50"> от 7000 тг до 150000 тг</span>.
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="FAQ"
+        title="Частые вопросы"
+        description="Коротко и по делу — чтобы заранее понимать процесс."
+      >
+        <div className="grid gap-6 lg:grid-cols-5">
+          <div className="grid gap-3 lg:col-span-3">
+            {[
+              {
+                q: "Ключи остались в салоне — что делать?",
+                a: "Не пытайся отжимать дверь. Напиши/позвони — уточним марку и ситуацию и предложим безопасный вариант.",
+              },
+              {
+                q: "Сможете без повреждений?",
+                a: "По возможности — да. Сначала оцениваем замок и доступ, потом выбираем метод, чтобы не повредить дверь/замок.",
+              },
+              {
+                q: "Какие данные нужно сразу написать?",
+                a: "Локация, что именно закрыто (авто/дверь), что за замок/марка авто, есть ли доступ к документам.",
+              },
+              {
+                q: "Цена фиксированная?",
+                a: "Чаще всего зависит от ситуации. Мы стараемся озвучить стоимость до выезда, чтобы без сюрпризов.",
+              },
+            ].map((x) => (
+              <details
+                key={x.q}
+                className="group rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm open:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
+                  <div className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">{x.q}</div>
+                  <span className="mt-0.5 inline-flex h-8 w-8 flex-none items-center justify-center rounded-2xl bg-zinc-50 text-zinc-700 transition-transform group-open:rotate-45 dark:bg-zinc-900/40 dark:text-zinc-200">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
+                      <path
+                        d="M12 5v14M5 12h14"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{x.a}</div>
+              </details>
+            ))}
+          </div>
+
+          <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 lg:col-span-2">
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-100/70 via-white/0 to-orange-100/60 dark:from-amber-500/10 dark:via-white/0 dark:to-orange-500/10" />
+            <div className="relative">
+              <div className="text-xs font-semibold uppercase tracking-widest text-zinc-600 dark:text-zinc-300">
+                Быстрый запрос
+              </div>
+              <div className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                Напишите ситуацию — подскажем лучший вариант
+              </div>
+              <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                Локация, что закрыто (авто/дверь), и что за замок/марка авто.
+              </div>
+              <div className="mt-6 grid gap-3">
+                <a
+                  href={siteConfig.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-11 items-center justify-center rounded-xl bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                >
+                  Написать в WhatsApp
+                </a>
+                <a
+                  href={`tel:${siteConfig.phoneE164}`}
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-zinc-200 bg-white/60 px-5 text-sm font-semibold text-zinc-950 backdrop-blur transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-50 dark:hover:bg-zinc-900"
+                >
+                  Позвонить
+                </a>
+              </div>
+              <div className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
+                Работаем {siteConfig.hours}. Город: {siteConfig.city}.
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section
         eyebrow="Без лишнего"
         title="3 шага до решения"
         description="Меньше стресса — больше ясности."
       >
-        <div className="grid gap-3 sm:grid-cols-3">
+        <ol className="grid gap-4 sm:grid-cols-3">
           {[
             {
-              t: "Опиши проблему",
-              d: "Где застрял ключ/замок и что случилось",
+              t: "Опиши ситуацию",
+              d: "Где закрыто и что произошло — 2–3 предложения.",
+              m: "быстро",
+              i: (
+                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                  <path
+                    d="M8 10h8M8 14h5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M21 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                </svg>
+              ),
             },
-            { t: "Скажем цену", d: "Озвучим стоимость до выезда" },
-            { t: "Решим на месте", d: "Делаем аккуратно и проверяем" },
-          ].map((s) => (
-            <div
+            {
+              t: "Скажем цену",
+              d: "Озвучим ориентир до выезда, чтобы без сюрпризов.",
+              m: "прозрачно",
+              i: (
+                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                  <path
+                    d="M7 7h10M7 11h10M7 15h6"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                </svg>
+              ),
+            },
+            {
+              t: "Решим на месте",
+              d: "Работаем аккуратно и проверяем результат.",
+              m: "бережно",
+              i: (
+                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                  <path
+                    d="M20 6 9 17l-5-5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ),
+            },
+          ].map((s, idx) => (
+            <li
               key={s.t}
-              className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950"
+              className="group rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
             >
-              <div className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+              <div className="flex items-start justify-between gap-3">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 shadow-sm">
+                  {s.i}
+                </div>
+                <div className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-200">
+                  Шаг {idx + 1}
+                </div>
+              </div>
+              <div className="mt-4 text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
                 {s.t}
               </div>
-              <div className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              <div className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                 {s.d}
               </div>
-            </div>
+              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300">
+                {s.m}
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       <Section eyebrow="Назад" title="Вернуться на главную">
