@@ -509,7 +509,11 @@ export default function EvakuatorPage() {
                     </svg>
                   </span>
                 </summary>
-                <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{x.a}</div>
+                <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-200 ease-out group-open:grid-rows-[1fr] group-open:opacity-100">
+                  <div className="overflow-hidden">
+                    <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{x.a}</div>
+                  </div>
+                </div>
               </details>
             ))}
           </div>

@@ -17,8 +17,17 @@ export function HomeHero({
   whatsappUrl,
 }: HomeHeroProps) {
   const [useReverse, setUseReverse] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const videoARef = useRef<HTMLVideoElement | null>(null);
   const videoBRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const onChange = () => setIsMobile(mq.matches);
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const a = videoARef.current;
@@ -80,11 +89,12 @@ export function HomeHero({
   }, [useReverse]);
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate overflow-hidden min-h-[72svh] sm:min-h-[520px]">
       <div className="pointer-events-none absolute inset-0 z-0">
         <video
+          key={isMobile ? "mobile-a" : "desktop-a"}
           ref={videoARef}
-          className="hero-bg-video h-full w-full object-cover opacity-95 blur-[0.25px]"
+          className="hero-bg-video h-full w-full object-cover object-[50%_60%] opacity-95 blur-[0.25px] sm:object-center"
           autoPlay
           muted
           playsInline
@@ -93,11 +103,12 @@ export function HomeHero({
           style={{ opacity: useReverse ? 0 : 1 }}
           onEnded={() => setUseReverse(true)}
         >
-          <source src="/grok-video.mp4" type="video/mp4" />
+          <source src={isMobile ? "/mobile.mp4" : "/grok-video.mp4"} type="video/mp4" />
         </video>
         <video
+          key={isMobile ? "mobile-b" : "desktop-b"}
           ref={videoBRef}
-          className="hero-bg-video h-full w-full object-cover opacity-95 blur-[0.25px]"
+          className="hero-bg-video h-full w-full object-cover object-[50%_60%] opacity-95 blur-[0.25px] sm:object-center"
           autoPlay
           muted
           playsInline
@@ -106,7 +117,7 @@ export function HomeHero({
           style={{ opacity: useReverse ? 1 : 0 }}
           onEnded={() => setUseReverse(false)}
         >
-          <source src="/reverse.mp4" type="video/mp4" />
+          <source src={isMobile ? "/mobile_reverse.mp4" : "/reverse.mp4"} type="video/mp4" />
         </video>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(245,158,11,0.20),transparent_58%),radial-gradient(circle_at_75%_70%,rgba(249,115,22,0.16),transparent_58%)]" />
         <div className="pointer-events-none absolute inset-0 backdrop-blur-[2px] bg-white/10 dark:bg-zinc-950/35" />

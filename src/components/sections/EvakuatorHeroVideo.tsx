@@ -74,11 +74,11 @@ export function EvakuatorHeroVideo({ city, hours, phoneE164, whatsappUrl }: Evak
   }, [useReverse]);
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate overflow-hidden min-h-[72svh] sm:min-h-[520px]">
       <div className="pointer-events-none absolute inset-0 z-0">
         <video
           ref={videoARef}
-          className="hero-bg-video h-full w-full object-cover opacity-95 blur-[0.25px]"
+          className="hero-bg-video h-full w-full object-cover object-[50%_60%] opacity-95 blur-[0.25px] sm:object-center"
           autoPlay
           muted
           playsInline
@@ -91,7 +91,7 @@ export function EvakuatorHeroVideo({ city, hours, phoneE164, whatsappUrl }: Evak
         </video>
         <video
           ref={videoBRef}
-          className="hero-bg-video h-full w-full object-cover opacity-95 blur-[0.25px]"
+          className="hero-bg-video h-full w-full object-cover object-[50%_60%] opacity-95 blur-[0.25px] sm:object-center"
           autoPlay
           muted
           playsInline

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 
 import { siteConfig } from "@/lib/site";
@@ -25,8 +26,15 @@ export function Header() {
             className="group inline-flex items-center gap-2 rounded-lg px-2 py-1 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-sm font-semibold text-zinc-950">
-              UA
+            <span className="relative inline-flex h-9 w-9 overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+              <Image
+                src="/лого.jpg"
+                alt={siteConfig.name}
+                fill
+                sizes="36px"
+                className="object-cover"
+                priority
+              />
             </span>
             <div className="leading-tight">
               <div className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">

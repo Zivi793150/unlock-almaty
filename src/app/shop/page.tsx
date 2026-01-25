@@ -385,18 +385,29 @@ export default function ShopPage() {
               >
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
                   <div className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">{x.q}</div>
-                  <span className="mt-0.5 inline-flex h-8 w-8 flex-none items-center justify-center rounded-2xl bg-zinc-50 text-zinc-700 transition-transform group-open:rotate-45 dark:bg-zinc-900/40 dark:text-zinc-200">
+                  <span className="mt-0.5 inline-flex h-8 w-8 flex-none items-center justify-center rounded-2xl bg-zinc-50 text-zinc-700 transition-transform duration-200 ease-out group-open:scale-95 dark:bg-zinc-900/40 dark:text-zinc-200">
                     <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
                       <path
-                        d="M12 5v14M5 12h14"
+                        d="M5 12h14"
                         stroke="currentColor"
                         strokeWidth="2"
                         strokeLinecap="round"
                       />
+                      <path
+                        d="M12 5v14"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        className="origin-center transition-all duration-200 ease-out group-open:scale-y-0 group-open:opacity-0"
+                      />
                     </svg>
                   </span>
                 </summary>
-                <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{x.a}</div>
+                <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-200 ease-out group-open:grid-rows-[1fr] group-open:opacity-100">
+                  <div className="overflow-hidden">
+                    <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{x.a}</div>
+                  </div>
+                </div>
               </details>
             ))}
           </div>

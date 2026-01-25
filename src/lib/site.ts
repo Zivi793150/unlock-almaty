@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Unlock Almaty",
+  name: "медвежатник",
   city: "Алматы",
   phoneDisplay: "+7 777 343 9006",
   phoneE164: "+77773439006",
