@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { siteConfig } from "@/lib/site";
+
 type EvakuatorHeroVideoProps = {
   city: string;
   hours: string;
@@ -124,9 +126,12 @@ export function EvakuatorHeroVideo({ city, hours, phoneE164, whatsappUrl }: Evak
           <div className="mt-6 grid gap-3 sm:flex sm:flex-row">
             <a
               href={`tel:${phoneE164}`}
-              className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-white px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 sm:w-auto"
+              className="inline-flex min-h-12 w-full flex-col items-center justify-center rounded-xl bg-white px-6 py-2 text-sm font-semibold leading-tight text-zinc-950 transition-colors hover:bg-zinc-200 sm:w-auto"
             >
-              Заказать эвакуатор
+              <span>Заказать эвакуатор</span>
+              <span className="whitespace-nowrap text-[11px] font-semibold tabular-nums tracking-tight text-zinc-600">
+                {siteConfig.phoneDisplay}
+              </span>
             </a>
             <a
               href={whatsappUrl}

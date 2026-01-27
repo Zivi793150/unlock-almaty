@@ -20,7 +20,10 @@ export function Footer() {
             Контакты
           </div>
           <div className="flex flex-col gap-1 text-sm text-zinc-600 dark:text-zinc-400">
-            <a className="hover:text-zinc-950 dark:hover:text-zinc-50" href={`tel:${siteConfig.phoneE164}`}>
+            <a
+              className="whitespace-nowrap font-semibold tabular-nums tracking-tight hover:text-zinc-950 dark:hover:text-zinc-50"
+              href={`tel:${siteConfig.phoneE164}`}
+            >
               {siteConfig.phoneDisplay}
             </a>
             <a

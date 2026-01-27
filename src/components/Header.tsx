@@ -78,9 +78,12 @@ export function Header() {
           </button>
           <a
             href={`tel:${siteConfig.phoneE164}`}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="inline-flex min-h-10 flex-col items-center justify-center rounded-lg bg-zinc-950 px-4 py-2 text-sm font-semibold leading-tight text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
-            Позвонить
+            <span>Позвонить</span>
+            <span className="text-[11px] font-semibold tabular-nums tracking-tight text-zinc-200 dark:text-zinc-700">
+              {siteConfig.phoneDisplay}
+            </span>
           </a>
           <a
             href={siteConfig.whatsappUrl}
